@@ -1,0 +1,33 @@
+{
+  "avatar": "default-female",
+  "background": "original",
+  "background_color": null,
+  "completed_at": 1798683870,
+  "created_at": 1798683867,
+  "error": null,
+  "id": "slggen_076a52e75f6f4a99963920451d5a144b",
+  "metadata": null,
+  "model": "slg.3.sm",
+  "object": "sign.generation",
+  "output": {
+    "duration_sec": 1.7,
+    "expires_at": 1798687470,
+    "file_id": "file_1ebbcd35a73a4322960d366ad70b0814",
+    "mime_type": "video/mp4",
+    "url": "(signed URL removed; expires 1h)"
+  },
+  "segments": [
+    {
+      "end": 1.7,
+      "id": "seg_f69be6c2b0254ca5a2824ef18b536b22",
+      "start": 0.0,
+      "text": "Your transfer is ready."
+    }
+  ],
+  "size": "720p",
+  "started_at": 1798683868,
+  "status": "completed",
+  "usage": {
+    "input_seconds": 1.7
+  }
+}

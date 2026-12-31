@@ -1,0 +1,18 @@
+{
+  "avatar": "default-female",
+  "background": "original",
+  "background_color": null,
+  "completed_at": null,
+  "created_at": 1798683867,
+  "error": null,
+  "id": "slggen_076a52e75f6f4a99963920451d5a144b",
+  "metadata": null,
+  "model": "slg.3.sm",
+  "object": "sign.generation",
+  "output": null,
+  "segments": [],
+  "size": "720p",
+  "started_at": null,
+  "status": "queued",
+  "usage": null
+}

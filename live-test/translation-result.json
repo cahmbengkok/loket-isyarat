@@ -1,0 +1,27 @@
+{
+  "caption_file": null,
+  "completed_at": 1798683892,
+  "confidence": 0.942922803194181,
+  "created_at": 1798683884,
+  "error": null,
+  "id": "slrtx_1cf17a757b7547d7ae583e9f31c5de20",
+  "language": "en",
+  "metadata": null,
+  "model": "iris.5.glance",
+  "object": "sign.translation",
+  "segments": [
+    {
+      "end": 1.6,
+      "id": "seg_684e91306e3d46edbb2648a1efef9ae7",
+      "start": 0.45,
+      "text": "Your trip is ready."
+    }
+  ],
+  "sign_language": "ase",
+  "started_at": 1798683884,
+  "status": "completed",
+  "text": "Your trip is ready.",
+  "usage": {
+    "input_seconds": 1.7
+  }
+}

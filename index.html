@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loket Isyarat — Sign-Speak IRIS 5 Prototype</title>
+<style>
+  :root{--bg:#0f172a;--card:#1e293b;--ink:#f8fafc;--mut:#94a3b8;--acc:#38bdf8;--ok:#4ade80;--warn:#fbbf24}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+  header,main{max-width:960px;margin:auto;padding:16px}
+  h1{font-size:clamp(28px,5vw,44px);margin:8px 0 4px} .sub{color:var(--mut);font-size:18px}
+  .badge{display:inline-block;padding:6px 12px;border-radius:999px;font-weight:700;margin:10px 0}
+  .badge.mock{background:var(--warn);color:#451a03}.badge.live{background:var(--ok);color:#052e16}
+  .panel{background:var(--card);border-radius:16px;padding:18px;margin:14px 0}
+  .big{font-size:clamp(24px,4.5vw,38px);font-weight:800;line-height:1.25}
+  .ticket{font-size:clamp(40px,8vw,72px);font-weight:900;color:var(--acc);letter-spacing:2px}
+  button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:14px 18px;background:var(--acc);color:#082f49;font-weight:800}
+  button:focus-visible,.card:focus-visible,input:focus-visible{outline:4px solid var(--warn);outline-offset:2px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  input{font:inherit;flex:1;min-width:220px;padding:14px;border-radius:12px;border:2px solid var(--mut);background:#0b1220;color:var(--ink)}
+  #cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+  .card{background:#0b1220;color:var(--ink);display:flex;flex-direction:column;gap:6px;align-items:center;padding:20px 10px;font-size:18px}
+  .card .ic{font-size:40px}.card small{color:var(--mut)}
+  video{width:100%;max-height:360px;background:#000;border-radius:12px}
+  #log{white-space:pre-wrap;color:var(--mut);font-size:14px;max-height:180px;overflow:auto}
+  .note{color:var(--warn);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <h1>🤟 Loket Isyarat</h1>
+  <p class="sub">Loket layanan visual untuk pelanggan Tuli — warung, agen BRILink, dan layanan publik Indonesia. Sign in ASL, get served without speaking or hearing.</p>
+  <span id="modeBadge" class="badge live">LIVE MODE — Sign-Speak API (IRIS 5)</span>
+  <p class="note">Prototype jujur: IRIS 5 membaca ASL → teks Inggris (bukan BISINDO). Kartu visual + teks besar menjembatani pelanggan Indonesia. Mode LIVE memakai Sign-Speak API (publishable key berbatas kuota); tombol mock hanya simulasi berlabel jelas.</p>
+</header>
+<main>
+  <section class="panel" aria-labelledby="h-sign">
+    <h2 id="h-sign">1 · Pelanggan berisyarat / Customer signs</h2>
+    <video id="cam" autoplay muted playsinline hidden aria-label="Camera preview"></video>
+    <div class="row">
+      <button id="camBtn" type="button">📷 Nyalakan kamera (pratinjau)</button>
+      <button id="mockBtn" type="button">▶ Simulasi hasil IRIS 5 (mock)</button>
+    </div>
+    <p>Live recognition: unggah klip ASL pendek → <code>POST /sign/translations</code> model <code>iris.5.glance</code> (IRIS 5).</p>
+    <div class="row">
+      <input id="videoFile" type="file" accept="video/*" aria-label="Upload ASL signing video">
+      <button id="videoBtn" type="button">🤟 Terjemahkan video ASL (LIVE)</button>
+    </div>
+    <div class="row">
+      <input id="typed" type="text" placeholder="Atau ketik kebutuhan (English)… e.g. I want to transfer money" aria-label="Typed request in English">
+      <button id="typedBtn" type="button">Kirim teks</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-live="polite" aria-labelledby="h-result">
+    <h2 id="h-result">2 · Hasil &amp; nomor antrean / Result &amp; queue ticket</h2>
+    <p class="sub">Transkrip: <strong id="transcript">—</strong> · <span id="confidence"></span></p>
+    <div class="ticket" id="ticket">—</div>
+    <p class="big" id="service">Silakan berisyarat, ketik, atau ketuk kartu layanan.</p>
+    <p class="big" id="reply"></p>
+    <p>Balasan petugas ditampilkan teks besar, lalu diubah jadi avatar berisyarat via <code>POST /sign/generations</code> dan suara via <code>POST /audio/speech</code>. Transkrip ragu (confidence &lt; 55%) tidak ditebak — sistem minta ulangi.</p>
+    <video id="avatar" controls playsinline hidden aria-label="Signing avatar reply"></video>
+    <p><audio id="speech" controls hidden aria-label="Staff reply speech"></audio></p>
+  </section>
+
+  <section class="panel" aria-labelledby="h-cards">
+    <h2 id="h-cards">3 · Kartu layanan (tanpa kamera pun bisa) / Service cards</h2>
+    <div id="cards"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="h-log">
+    <h2 id="h-log">Log</h2>
+    <div id="log"></div>
+  </section>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
